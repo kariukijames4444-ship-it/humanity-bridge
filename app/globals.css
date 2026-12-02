@@ -491,7 +491,7 @@ p {
 }
 
 .story-food {
-  background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85');
+    background-image: linear-gradient(135deg, #10251b, #16734a);
 }
 
 .story-learning {
