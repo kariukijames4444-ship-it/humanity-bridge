@@ -190,7 +190,7 @@ p { color: var(--muted); }
   .section-kicker, .section-label, .section-kicker-light { font-size: 10px; letter-spacing: .11em; }
   .involved-links a { align-items: flex-start; }
 }
-');
+
 
 :root {
   --background: #f7f8f5;
