@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-
+import { useState, type FormEvent } from "react";
+import { supabase } from "@/lib/supabase";
 const causes = [
   {
     icon: "📚",
@@ -91,7 +91,45 @@ const ways = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [feedback, setFeedback] = useState("");
+    const handleContactSubmit = async (
+    e: FormEvent<HTMLFormElement>
+  ) => {
+    e.preventDefault();
+    setSending(true);
+    setFeedback("");
 
+    const { error } = await supabase
+      .from("contact_messages")
+      .insert([
+        {
+          full_name: fullName.trim(),
+          email: email.trim(),
+          subject: subject.trim(),
+          message: message.trim(),
+        },
+      ]);
+
+    setSending(false);
+
+    if (error) {
+      setFeedback("Sorry, your message could not be sent. Please try again.");
+      console.error(error);
+      return;
+    }
+
+    setFeedback("Thank you! Your message has been sent successfully.");
+
+    setFullName("");
+    setEmail("");
+    setSubject("");
+    setMessage("");
+  };
   return (
     <main id="home">
       <div className="topline">
@@ -369,11 +407,57 @@ export default function Home() {
           one has to face hardship alone.
         </p>
 
-        <a href="mailto:hello@humanitybridge.org" className="btn">
-          Connect with us →
-        </a>
+     <form
+  className="contact-form"
+  onSubmit={handleContactSubmit}
+>
+  <label>
+    Full name
+    <input
+      type="text"
+      value={fullName}
+      onChange={(e) => setFullName(e.target.value)}
+      required
+    />
+  </label>
 
-        <div className="cta-heart">💚</div>
+  <label>
+    Email address
+    <input
+      type="email"
+      value={email}
+      onChange={(e) => setEmail(e.target.value)}
+      required
+    />
+  </label>
+
+  <label>
+    Subject
+    <input
+      type="text"
+      value={subject}
+      onChange={(e) => setSubject(e.target.value)}
+    />
+  </label>
+
+  <label>
+    Message
+    <textarea
+      value={message}
+      onChange={(e) => setMessage(e.target.value)}
+      required
+      rows={5}
+    />
+  </label>
+
+  <button type="submit" className="btn" disabled={sending}>
+    {sending ? "Sending..." : "Send message"}
+  </button>
+
+  {feedback && <p role="status">{feedback}</p>}
+</form>   
+
+        
       </section>
 
       {/* FOOTER */}
