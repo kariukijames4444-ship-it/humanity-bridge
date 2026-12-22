@@ -118,7 +118,7 @@ export default function Home() {
     setSending(false);
 
     if (error) {
-      setFeedback("Sorry, your message could not be sent. Please try again.");
+      setFeedback("Error: " + error.message);
       console.error(error);
       return;
     }
